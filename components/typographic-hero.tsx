@@ -1,12 +1,11 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef } from "react"
 
 const vocabulary = ["Swift", "UIKit", "SwiftUI", "Build", "iOS", "Create"]
 
 export function TypographicHero() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const [paused, setPaused] = useState(false)
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -19,13 +18,16 @@ export function TypographicHero() {
     let width = 0
     let height = 0
     let lastPaint = 0
+    let lastStep = 0
     let phase = 0
+    let pointer: { horizontal: number; vertical: number } | null = null
+    let color = getComputedStyle(canvas).color
+    const hero = canvas.closest("section")
 
     const paint = () => {
       context.clearRect(0, 0, width, height)
       context.font = "12px monospace"
       context.textBaseline = "middle"
-      const color = getComputedStyle(canvas).color
       context.fillStyle = color
       for (let row = 0; row < Math.ceil(height / 30); row += 1) {
         for (let column = 0; column < Math.ceil(width / 100); column += 1) {
@@ -33,21 +35,28 @@ export function TypographicHero() {
           const vertical = row * 30 + 15
           const seed = row * 17 + column * 13
           const changing = (seed + phase) % 11 === 0
-          context.globalAlpha = changing ? 0.42 : 0.16
+          const distance = pointer ? Math.hypot(horizontal - pointer.horizontal, vertical - pointer.vertical) : Infinity
+          const influence = Math.max(0, 1 - distance / 150)
+          context.globalAlpha = Math.min(0.7, (changing ? 0.42 : 0.16) + influence * 0.4)
           const word = vocabulary[(seed + Math.floor(phase / 4)) % vocabulary.length]
-          context.fillText(changing ? word.replace(/i/g, "·") : word, horizontal, vertical)
+          const shiftHorizontal = pointer ? (horizontal - pointer.horizontal) * influence * 0.08 : 0
+          const shiftVertical = pointer ? (vertical - pointer.vertical) * influence * 0.08 : 0
+          context.fillText(changing ? word.replace(/i/g, "·") : word, horizontal + shiftHorizontal, vertical + shiftVertical)
         }
       }
       context.globalAlpha = 1
     }
 
     const animate = (timestamp: number) => {
-      if (!visible || document.hidden || paused || preference.matches) {
+      if (!visible || document.hidden || preference.matches) {
         frame = 0
         return
       }
-      if (timestamp - lastPaint >= 180) {
+      if (timestamp - lastStep >= 180) {
         phase += 1
+        lastStep = timestamp
+      }
+      if (timestamp - lastPaint >= (pointer ? 33 : 180)) {
         paint()
         lastPaint = timestamp
       }
@@ -55,10 +64,21 @@ export function TypographicHero() {
     }
 
     const resume = () => {
+      color = getComputedStyle(canvas).color
+      if (preference.matches) pointer = null
       paint()
-      if (!frame && visible && !document.hidden && !paused && !preference.matches) {
+      if (!frame && visible && !document.hidden && !preference.matches) {
         frame = requestAnimationFrame(animate)
       }
+    }
+
+    const movePointer = (event: PointerEvent) => {
+      if (preference.matches || event.pointerType !== "mouse") return
+      const bounds = canvas.getBoundingClientRect()
+      pointer = { horizontal: event.clientX - bounds.left, vertical: event.clientY - bounds.top }
+    }
+    const leavePointer = () => {
+      pointer = null
     }
 
     const resize = new ResizeObserver(() => {
@@ -81,6 +101,8 @@ export function TypographicHero() {
     theme.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
     preference.addEventListener("change", resume)
     document.addEventListener("visibilitychange", resume)
+    hero?.addEventListener("pointermove", movePointer)
+    hero?.addEventListener("pointerleave", leavePointer)
 
     return () => {
       cancelAnimationFrame(frame)
@@ -89,15 +111,14 @@ export function TypographicHero() {
       theme.disconnect()
       preference.removeEventListener("change", resume)
       document.removeEventListener("visibilitychange", resume)
+      hero?.removeEventListener("pointermove", movePointer)
+      hero?.removeEventListener("pointerleave", leavePointer)
     }
-  }, [paused])
+  }, [])
 
   return (
     <div className="typographic-hero">
       <canvas ref={canvasRef} aria-hidden="true" />
-      <button className="hero-motion-toggle" type="button" aria-pressed={paused} onClick={() => setPaused(!paused)}>
-        {paused ? "Resume animation" : "Pause animation"}
-      </button>
     </div>
   )
 }

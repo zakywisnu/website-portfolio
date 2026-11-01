@@ -1,6 +1,7 @@
 import Link from "next/link"
 
 import { CareerTimeline } from "@/components/career-timeline"
+import { ContentReveal } from "@/components/content-reveal"
 import { TypographicHero } from "@/components/typographic-hero"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
@@ -14,12 +15,13 @@ export default function HomePage() {
     <div className="resume-site flex min-h-dvh flex-col">
       <SiteHeader />
       <main id="main" className="resume-main">
+        <ContentReveal>
         <section className="resume-intro" aria-labelledby="intro-title">
           <TypographicHero />
           <div>
             <h1 id="intro-title" className="intro-enter resume-name">Ahmad Zaky<span>Wisnumurti</span></h1>
             <p className="intro-enter resume-role">{profile.role}</p>
-            <p className="intro-enter resume-bio">I build secure, scalable iOS applications and help teams maintain them over time.</p>
+            <p className="intro-enter resume-bio">{profile.intro}</p>
             <div className="intro-enter resume-contact" aria-label="Contact and profiles">
               <a href={`mailto:${profile.email}`} className="resume-link">Email</a>
               <a href={profile.linkedin} target="_blank" rel="noreferrer" className="resume-link">LinkedIn<span className="sr-only"> (opens in a new tab)</span></a>
@@ -58,7 +60,7 @@ export default function HomePage() {
         </section>
 
         <div className="resume-foundations">
-          <section className="resume-section resume-reveal" aria-labelledby="skills-title">
+          <section className="resume-section" aria-labelledby="skills-title">
             <h2 id="skills-title">Skills</h2>
             <ul className="resume-skills">{skills.map((skill) => <li key={skill}>{skill}</li>)}</ul>
             <p className="resume-languages">Languages: {languages.join(" and ")}</p>
@@ -74,7 +76,7 @@ export default function HomePage() {
         <section id="work" className="resume-section" aria-labelledby="work-title">
           <h2 id="work-title">Selected work</h2>
           <div className="resume-projects">{projects.map((project) => (
-            <article className="resume-reveal" key={project.name}>
+            <article className="resume-reveal resume-project" key={project.name}>
               <h3>{project.name}</h3>
               <p>{project.description}</p>
               <ul>{project.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
@@ -91,6 +93,7 @@ export default function HomePage() {
             </li>
           ))}</ul>
         </section>
+        </ContentReveal>
       </main>
       <SiteFooter />
     </div>

@@ -532,9 +532,6 @@
 .resume-intro { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(220px, 1fr); gap: 64px; align-items: center; padding: 112px 0 104px; }
 .typographic-hero { position: absolute; inset: 0 -24px; z-index: -1; pointer-events: none; }
 .typographic-hero canvas { width: 100%; height: 100%; color: var(--ink-muted); mask-image: radial-gradient(ellipse at 40% 48%, transparent 24%, #000 78%); }
-.hero-motion-toggle { position: absolute; right: 24px; bottom: 16px; pointer-events: auto; padding: 8px 0; color: var(--ink-muted); font-size: .75rem; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-.hero-motion-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
-@media (prefers-reduced-motion: reduce) { .hero-motion-toggle { display: none; } }
 .resume-name { font-size: clamp(2.5rem, 5.4vw, 4.75rem); font-weight: 650; letter-spacing: -.055em; line-height: 1.08; }
 .resume-name span { display: block; }
 .resume-role { margin-top: 16px; font-size: clamp(1.3rem, 2.4vw, 1.8rem); color: var(--accent); font-weight: 550; letter-spacing: -.025em; }
@@ -552,6 +549,7 @@
 .resume-current span { color: var(--ink-muted); margin-top: 2px; }
 .resume-section { border-top: 1px solid var(--line); padding: 32px 0 42px; scroll-margin-top: 24px; }
 .resume-section h2 { font-size: 1.55rem; font-weight: 600; letter-spacing: -.035em; margin-bottom: 32px; }
+.resume-section h2::after { content: ""; display: block; width: 32px; height: 2px; margin-top: 10px; background: var(--accent); transform-origin: left; }
 .resume-section h3 { font-size: 1.125rem; font-weight: 600; letter-spacing: -.02em; }
 .career-history { position: relative; }
 .career-history > ol { list-style: none; padding: 0; }
@@ -595,14 +593,27 @@
   .resume-bio { animation-delay: 160ms; }
   .resume-contact { animation-delay: 240ms; }
   .resume-current { animation-delay: 280ms; }
-  @supports (animation-timeline: view()) {
-    .resume-reveal { animation: resume-arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 65%; }
-  }
+  [data-reveal-ready] .resume-reveal { transition: opacity 550ms var(--ease-out), transform 550ms var(--ease-out); }
+  [data-reveal-ready] .resume-reveal:not([data-content-visible]) { opacity: 0; transform: translateY(18px); }
+  [data-reveal-ready] .resume-section h2::after { transition: transform 600ms var(--ease-out); }
+  [data-reveal-ready] .resume-section h2:not([data-content-visible])::after { transform: scaleX(0); }
+  [data-reveal-ready] .resume-skills > li { transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out); transition-delay: var(--skill-delay, 0ms); }
+  [data-reveal-ready] .resume-skills:not([data-content-visible]) > li { opacity: 0; transform: translateY(8px); }
+  .resume-project > h3, .resume-article-link > h3 { transition: transform 180ms var(--ease-out); }
+  .resume-project:focus-within > h3, .resume-article-link:focus-visible > h3 { transform: translateX(4px); }
 }
+@media (hover: hover) and (pointer: fine) {
+  .resume-project:hover > h3 { color: var(--accent); }
+  .resume-project:hover .resume-link::after { transform: scaleX(1); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .resume-project:hover > h3, .resume-article-link:hover > h3 { transform: translateX(4px); }
+}
+.resume-project:focus-within > h3 { color: var(--accent); }
+.resume-article-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px; }
 @media (max-width: 767px) {
   .resume-main { padding: 0 20px; }
   .typographic-hero { inset-inline: -20px; }
-  .hero-motion-toggle { right: 20px; }
   .resume-intro { grid-template-columns: 1fr; gap: 28px; padding: 40px 0 36px; }
   .resume-name { font-size: clamp(2.2rem, 8.9vw, 3.5rem); }
   .resume-current { padding-left: 0; border-left: 0; }

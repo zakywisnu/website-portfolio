@@ -24,16 +24,16 @@ export type EducationItem = {
 export const profile = {
   name: "Ahmad Zaky Wisnumurti",
   shortName: "AZW",
-  role: "iOS Engineer",
+  role: "Software Engineer (iOS)",
   location: "Jakarta, Indonesia",
   email: "azakyw@gmail.com",
   github: "https://github.com/zakywisnu",
   linkedin: "https://www.linkedin.com/in/ahmadzakyw/",
-  tagline: "Building secure, scalable iOS products with clean architecture and thoughtful user experience.",
+  tagline: "Building iOS payment experiences with a focus on performance, modular architecture, and testing.",
   intro:
-    "I design and ship mobile products that balance engineering rigor with polished product execution. My work spans architecture modernisation, performance, testability, and the day-to-day collaboration needed to keep a product moving.",
+    "I build iOS applications across travel, digital signatures, and education. My work includes payment flows, app performance, modular architecture, and unit testing.",
   currentFocus:
-    "Currently focused on shipping resilient iOS experiences, leveling up architecture decisions, and documenting lessons from building production apps.",
+    "Currently working on iOS payment experiences at Traveloka, including refunds, checkout performance, and payment journey tracking.",
   availability:
     "Open to thoughtful engineering collaborations, product conversations, and writing about iOS architecture.",
 }
@@ -55,19 +55,34 @@ export const strengths = [
 
 export const workExperience: Experience[] = [
   {
-    company: "Aleph-Labs",
-    position: "iOS Engineer",
-    duration: "Oct 2023 - Present",
-    location: "Jakarta, Indonesia",
+    company: "Traveloka",
+    position: "Software Engineer (iOS)",
+    duration: "Nov 2025 - Present",
+    location: "South Tangerang, Indonesia",
     description:
-      "Creative engineering company headquartered in Singapore and operating across the Asia Pacific.",
+      "Southeast Asia's leading travel platform, serving millions of users across Asia-Pacific.",
     achievements: [
-      "Maintained iOS applications and improved user experience and performance by roughly 15%.",
-      "Implemented robust app architectures that improved development speed and long-term maintainability.",
-      "Collaborated closely with other developers through code review and pair programming sessions.",
-      "Implemented push notifications to improve user interaction and retention.",
+      "Reduced average refund resolution time by 30–40% by delivering a flexible bank transfer refund flow to support global payment expansion.",
+      "Reduced payment page Time to Interactive (TTI) by 17–19% as part of the payment page revamp, improving checkout responsiveness and UI consistency.",
+      "Built payment journey tracking capabilities to measure checkout completion times and identify potential bottlenecks across payment flows.",
+      "Used Claude Code and ChatGPT to accelerate iOS unit-test drafting, reducing initial test-writing time for larger features from hours to about 10 minutes.",
+      "Served as an on-call iOS engineer, using AI-assisted debugging to identify likely root causes of production issues in under 3 minutes, down from tens of minutes.",
     ],
     current: true,
+  },
+  {
+    company: "Aleph-Labs",
+    position: "iOS Engineer",
+    duration: "Oct 2023 - Oct 2025",
+    location: "Jakarta, Indonesia",
+    description:
+      "Singapore-headquartered creative engineering company operating across Asia-Pacific.",
+    achievements: [
+      "Maintained iOS applications, improving user experience and app performance.",
+      "Implemented robust app architectures, resulting in faster development cycles and enhanced code maintainability.",
+      "Collaborated with other developers in code reviews and pair programming sessions.",
+      "Implemented push notifications to enhance user interaction and improve app retention.",
+    ],
   },
   {
     company: "Privy",
@@ -75,12 +90,12 @@ export const workExperience: Experience[] = [
     duration: "Dec 2022 - Aug 2023",
     location: "Yogyakarta, Indonesia",
     description:
-      "Digital signature and trusted identity platform focused on secure workflows at scale in Indonesia.",
+      "Series C-funded Indonesian digital signature and trusted identity provider.",
     achievements: [
-      "Worked closely with UI and UX designers to ship intuitive product experiences that supported a 4.8 App Store rating.",
-      "Reduced dependence on third-party networking libraries by engineering a custom URLSession-based network layer.",
-      "Initiated unit testing for gamification features and increased coverage to around 70%.",
-      "Modularized feature areas to improve scalability and code reuse.",
+      "Collaborated with UI/UX designers to deliver intuitive interfaces for a digital signature app rated 4.8 stars on the App Store.",
+      "Engineered a reusable networking layer using URLSession for the core library, reducing reliance on third-party networking dependencies.",
+      "Introduced unit testing for gamification features, achieving 70% code coverage.",
+      "Refactored iOS features into modular components, improving code reusability and application scalability.",
     ],
   },
   {
@@ -89,11 +104,11 @@ export const workExperience: Experience[] = [
     duration: "Oct 2021 - Dec 2022",
     location: "Jakarta, Indonesia",
     description:
-      "Large education technology company focused on digital learning services across Indonesia.",
+      "One of Indonesia's leading education technology platforms.",
     achievements: [
-      "Revamped iOS architecture through modularization and helped reduce app load time by about 10%.",
-      "Implemented Keychain-based local data handling to improve application security.",
-      "Migrated engagement and gamification features to newer architecture patterns while preserving expected behavior.",
+      "Migrated iOS features from MVC to MVVM architecture, introducing modular components to improve code maintainability and scalability.",
+      "Implemented secure local storage using iOS Keychain to protect sensitive application data.",
+      "Migrated gamification and engagement features to the new architecture while maintaining feature parity with the legacy implementation.",
     ],
   },
 ]
@@ -115,7 +130,6 @@ export const projects: Project[] = [
     features: [
       "Secure local data management using Keychain for sensitive information.",
       "Migration from MVC toward more scalable MVVM-based modules.",
-      "Regression-minded testing for revamped features.",
     ],
     link: "https://apps.apple.com/app/ruangguru",
   },
@@ -123,7 +137,7 @@ export const projects: Project[] = [
 
 export const education: EducationItem[] = [
   {
-    title: "B.E. Electrical Engineering",
+    title: "B.Eng. Electrical Engineering",
     subtitle: "Universitas Gadjah Mada, Indonesia",
     year: "2016 - 2020",
   },
@@ -138,6 +152,21 @@ export const education: EducationItem[] = [
   },
 ]
 
-export const skills = ["Swift", "SwiftUI", "UIKit", "Async/Await", "Combine", "SPM", "Core Data", "Unit Testing"]
+export const skills = [
+  "Swift",
+  "SwiftUI",
+  "UIKit",
+  "Combine",
+  "Swift Concurrency (async/await)",
+  "Core Data",
+  "URLSession",
+  "MVVM",
+  "Modular Architecture",
+  "Dependency Injection",
+  "Swift Package Manager (SPM)",
+  "Unit Testing",
+  "Claude Code",
+  "ChatGPT",
+]
 
 export const languages = ["Indonesian", "English"]
