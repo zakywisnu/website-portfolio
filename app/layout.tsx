@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: "%s | Ahmad Zaky Wisnumurti",
   },
   description:
-    "Portfolio and writing from Ahmad Zaky Wisnumurti, a Software Engineer (iOS) at Traveloka focused on payment experiences, performance, and modular architecture.",
+    "Portfolio and writing from Ahmad Zaky Wisnumurti, an iOS Engineer at Traveloka in Jakarta. Payments, performance, and Mac side projects.",
   generator: "Next.js",
 }
 
