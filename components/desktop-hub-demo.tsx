@@ -31,8 +31,17 @@ export function DesktopHubDemo() {
   const [focusRunning, setFocusRunning] = useState(false)
   const [playing, setPlaying] = useState(true)
   const [progress, setProgress] = useState(0.38)
+  const [reducedMotion, setReducedMotion] = useState(false)
   const tablistId = useId()
   const panelId = useId()
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const sync = () => setReducedMotion(preference.matches)
+    sync()
+    preference.addEventListener("change", sync)
+    return () => preference.removeEventListener("change", sync)
+  }, [])
 
   useEffect(() => {
     if (!focusRunning) return
@@ -49,12 +58,12 @@ export function DesktopHubDemo() {
   }, [focusRunning])
 
   useEffect(() => {
-    if (!playing) return
+    if (!(open && tab === "music" && playing && !reducedMotion)) return
     const timer = window.setInterval(() => {
       setProgress((value) => (value >= 1 ? 0 : value + 0.008))
     }, 240)
     return () => window.clearInterval(timer)
-  }, [playing])
+  }, [open, tab, playing, reducedMotion])
 
   const selectTab = (next: TabId) => {
     setTab(next)

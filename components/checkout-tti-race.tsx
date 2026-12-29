@@ -53,9 +53,12 @@ function DummyCheckout({
 export function CheckoutTtiRace() {
   const [state, setState] = useState<RaceState>("idle")
   const [elapsed, setElapsed] = useState(0)
+  const [runId, setRunId] = useState(0)
   const [reduceMotion, setReduceMotion] = useState(false)
+  const [status, setStatus] = useState("")
   const frame = useRef(0)
   const startedAt = useRef(0)
+  const announcedAfter = useRef(false)
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -81,7 +84,20 @@ export function CheckoutTtiRace() {
 
     frame.current = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame.current)
-  }, [state])
+  }, [state, runId])
+
+  useEffect(() => {
+    if (reduceMotion || state !== "running") return
+    if (elapsed >= AFTER_MS && !announcedAfter.current) {
+      announcedAfter.current = true
+      setStatus("After checkout is interactive at 1.8 seconds.")
+    }
+  }, [elapsed, reduceMotion, state])
+
+  useEffect(() => {
+    if (reduceMotion || state !== "done") return
+    setStatus("Checkout race completed at 2.7 seconds.")
+  }, [reduceMotion, state])
 
   const settled = reduceMotion || state === "done"
   const running = state === "running" && !reduceMotion
@@ -101,9 +117,12 @@ export function CheckoutTtiRace() {
       return
     }
     cancelAnimationFrame(frame.current)
+    announcedAfter.current = false
     setElapsed(0)
     startedAt.current = performance.now()
+    setRunId((n) => n + 1)
     setState("running")
+    setStatus("Checkout race started.")
   }
 
   return (
@@ -115,7 +134,8 @@ export function CheckoutTtiRace() {
           {buttonLabel}
         </button>
       </div>
-      <div className="tti-race-cards" aria-live="polite">
+      <p className="sr-only" aria-live="polite">{status}</p>
+      <div className="tti-race-cards">
         <DummyCheckout
           card="before"
           title="Before"
